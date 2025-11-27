@@ -1,0 +1,489 @@
+/* =================================== */
+/* ========= GLOBAL STYLES ========= */
+/* =================================== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f7fa;
+    color: #333;
+    overflow-x: hidden;
+}
+.hidden { display: none !important; }
+.error-message { color: #d93025; font-size: 0.9em; }
+
+/* =================================== */
+/* ========= 1. LOGIN PAGE ========= */
+/* =================================== */
+#login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #eef1f4;
+}
+.login-container {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+.login-container h2 {
+    margin-top: 0;
+    color: #1a73e8;
+}
+.input-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #5f6368;
+}
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for padding */
+}
+#login-button {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #1a73e8;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+#login-button:hover {
+    background-color: #185abc;
+}
+.forgot-password {
+    display: block;
+    margin-top: 1rem;
+    color: #1a73e8;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+/* =================================== */
+/* ====== 2. MAIN ADMIN PORTAL ===== */
+/* =================================== */
+#admin-portal {
+    display: flex;
+    height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 240px;
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+.sidebar-header h3 {
+    margin: 0;
+    color: #1a73e8;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 1rem 0;
+    margin: 0;
+}
+.sidebar ul li a {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    color: #3c4043;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+}
+.sidebar ul li a:hover {
+    background-color: #f1f3f4;
+}
+.sidebar ul li a.active {
+    color: #1a73e8;
+    background-color: #e8f0fe;
+    border-left: 3px solid #1a73e8;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e8;
+    flex-shrink: 0;
+}
+.top-bar h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+#super-admin-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+#super-admin-filter label {
+    font-weight: 500;
+    color: #5f6368;
+}
+#super-admin-filter select {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.user-info {
+    display: flex;
+    align-items: center;
+}
+#user-display {
+    margin-right: 1rem;
+    font-weight: 500;
+}
+#logout-button {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #f8f9fa;
+    cursor: pointer;
+    font-weight: 500;
+}
+#logout-button:hover {
+    background: #f1f3f4;
+}
+
+/* ===== PAGE CONTENT AREA ===== */
+.page-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    background-color: #f4f7fa;
+}
+.page {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* =================================== */
+/* ====== 3. DASHBOARD WIDGETS ===== */
+/* =================================== */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.stat-box {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.04);
+    border-left: 4px solid #1a73e8;
+}
+.stat-box h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.9rem;
+    color: #5f6368;
+    font-weight: 600;
+}
+.stat-box p {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #202124;
+}
+.content-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+.content-widget {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.04);
+}
+#vendor-spend-list,
+#company-usage-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+#vendor-spend-list li,
+#company-usage-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+#vendor-spend-list li:last-child,
+#company-usage-list li:last-child {
+    border-bottom: none;
+}
+#vendor-spend-list li span:first-child,
+#company-usage-list li span:first-child {
+    font-weight: 500;
+}
+
+
+/* =================================== */
+/* ====== 5. FILTERS & TABLES ===== */
+/* =================================== */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+.filter-bar input,
+.filter-bar select,
+.filter-bar button {
+    padding: 0.65rem;
+    font-size: 0.9em;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.filter-bar input[type="text"] {
+    flex-grow: 1;
+    min-width: 150px;
+}
+.btn-primary {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.btn-primary:hover {
+    background-color: #185abc;
+}
+.btn-secondary {
+    background-color: #f1f3f4;
+    color: #3c4043;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+.btn-secondary:hover {
+    background-color: #e8eaed;
+}
+.btn-edit {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1a73e8;
+    font-weight: 600;
+    padding: 8px;
+}
+.btn-danger {
+    background-color: #d93025;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.65rem;
+    border-radius: 4px;
+}
+.btn-danger-outline {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #d93025;
+    font-weight: 600;
+    padding: 8px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto; /* Allows horizontal scrolling on small screens */
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px; /* Ensures table has a reasonable width */
+}
+.data-table th,
+.data-table td {
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap; /* Prevents text wrapping */
+}
+.data-table th {
+    font-size: 0.9em;
+    color: #5f6368;
+    background-color: #f8f9fa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.data-table td {
+    font-size: 0.95em;
+}
+.data-table tr:hover {
+    background-color: #f9f9f9;
+}
+.data-table .status-Inactive {
+    color: #d93025;
+    font-weight: 600;
+}
+.data-table .status-Active {
+    color: #1e8e3e;
+    font-weight: 600;
+}
+.data-table .actions-cell {
+    white-space: nowrap;
+    width: 1%;
+}
+
+/* Super Admin Column (Hidden by default) */
+.company-col {
+    display: none;
+}
+body.super-admin-view .company-col {
+    display: table-cell; /* Show company col for super admins */
+}
+/* Company Admin Add Buttons (Shown by default) */
+body.super-admin-view .company-admin-only {
+    display: none; /* Hide add buttons for super admins */
+}
+
+
+.pagination-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid #eee;
+}
+.pagination-info {
+    font-size: 0.9em;
+    color: #5f6368;
+}
+.pagination-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+.pagination-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =================================== */
+/* ====== MODAL STYLES ===== */
+/* =================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal {
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+.modal-header h2 {
+    margin: 0;
+}
+.modal-close {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #aaa;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.modal form button {
+    width: 100%;
+    margin-top: 1rem;
+}
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+/* Super Admin Company Select (Hidden by default) */
+.company-select {
+    display: none;
+}
+body.super-admin-view .company-select {
+    display: block; /* Show company select for super admins */
+}
+/* =================================== */
+/* ====== [NEW] IMPORT MODAL ===== */
+/* =================================== */
+.filter-bar-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto; /* Pushes buttons to the right */
+}
+
+.import-instructions {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+.import-instructions p {
+    margin-top: 0;
+}
+.import-instructions pre {
+    background: #eee;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-family: monospace;
+}
+.import-instructions a {
+    font-weight: 600;
+}
+.status-message {
+    font-weight: 600;
+    margin-top: 1rem;
+}
