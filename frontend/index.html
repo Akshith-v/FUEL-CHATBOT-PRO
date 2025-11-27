@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Expense Chatbot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+    <!-- Main App Container -->
+    <div class="w-full max-w-md h-[95vh] max-h-[800px] bg-white rounded-2xl shadow-2xl flex flex-col font-sans">
+        
+        <!-- Header -->
+        <header class="bg-teal-600 text-white p-3 rounded-t-2xl shadow-lg flex items-center gap-4">
+            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                <!-- Bot Avatar SVG -->
+                <svg class="w-6 h-6 text-teal-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold">Fuel Bot Assistant</h1>
+                <p class="text-xs text-teal-100">online</p>
+            </div>
+        </header>
+        
+        <!-- Chat Window with Background Pattern -->
+        <div id="chat-window-bg" class="flex-1 relative">
+            <div id="chat-window" class="absolute inset-0 p-4 space-y-2 overflow-y-auto">
+                <!-- Messages will be injected here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div id="typing-indicator" class="p-4" style="display: none;">
+            <!-- Typing animation will be injected here -->
+        </div>
+        
+        <!-- Action Buttons -->
+        <div id="button-container" class="p-2 flex flex-wrap justify-center gap-2 border-t bg-white">
+            <!-- Buttons will be injected here -->
+        </div>
+        
+        <!-- Input Form -->
+        <form id="chat-form" class="p-3 bg-gray-100 flex items-center gap-3 rounded-b-2xl">
+            <input type="text" id="user-input" placeholder="Type a message..." disabled
+                   class="flex-1 p-3 px-5 border-none bg-white rounded-full focus:outline-none focus:ring-2 focus:ring-teal-500 transition shadow-sm">
+            <button id="send-btn" type="submit" disabled
+                    class="bg-teal-500 text-white rounded-full p-3 hover:bg-teal-600 disabled:bg-gray-400 disabled:cursor-not-allowed transition shadow-md">
+                <!-- Send Icon SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Portal - Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div id="login-page">
+        <div class="login-container">
+            <h2>Admin Portal Login</h2>
+            <p>Welcome to the Fuel Management System</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username (Email)</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" id="login-button">Login</button>
+                <p id="login-error" class="error-message"></p>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-portal" class="hidden">
+        
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3>Fuel Portal</h3>
+            </div>
+            <ul>
+                <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-page="transactions">Fuel Transactions</a></li>
+                <li><a href="#" class="nav-link" data-page="employees">Employee Management</a></li>
+                <li><a href="#" class="nav-link" data-page="prs">PR Management</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Dashboard</h2> 
+                <div id="super-admin-filter" class="hidden">
+                    <label for="company-filter">Viewing Company:</label>
+                    <select id="company-filter">
+                        <option value="">All Companies</option>
+                        <option value="M">Company M</option>
+                        <option value="A">Company A</option>
+                        <option value="Y">Company Y</option>
+                    </select>
+                </div>
+                
+                <div class="user-info">
+                    <span id="user-display">Welcome, Admin!</span>
+                    <button id="logout-button">Logout</button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                
+                <div id="dashboard-content" class="page active">
+                    <div class="stat-grid" id="dashboard-stats-grid">
+                        <div class="stat-box">
+                            <h4 id="stat-title-1">Total Spend (This Month)</h4>
+                            <p id="stat-total-spend">₹0.00</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4 id="stat-title-2">Transactions (Today)</h4>
+                            <p id="stat-today-tx">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4 id="stat-title-3">Active PRs</h4>
+                            <p id="stat-active-prs">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4 id="stat-title-4">Active Employees</h4>
+                            <p id="stat-active-emps">0</p>
+                        </div>
+                    </div>
+                    <div class="content-row">
+                        <div class="content-widget">
+                            <h3>Recent Activity</h3>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Vendor</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-activity-body">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="content-widget">
+                            <h3>Spend by Vendor</h3>
+                            <ul id="vendor-spend-list">
+                                </ul>
+                        </div>
+                        <div class="content-widget hidden" id="company-usage-widget">
+                            <h3>Usage by Company</h3>
+                            <ul id="company-usage-list">
+                                </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="transactions-content" class="page hidden">
+                    <div class="filter-bar">
+                        <input type="text" id="tx-search" placeholder="Search by Employee or PR ID...">
+                        <button class="btn-primary">Search</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="company-col">Company</th>
+                                    <th>Transaction ID</th>
+                                    <th>Date/Time</th>
+                                    <th>Employee ID</th>
+                                    <th>Vendor</th>
+                                    <th>Quantity</th>
+                                    <th>Rate</th>
+                                    <th>Total Cost</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-bar">
+                        <span id="tx-pagination-info">Showing 0-0 of 0 results</span>
+                        <div class="pagination-buttons">
+                            <button class="btn-secondary" id="tx-page-first">&laquo; First</button>
+                            <button class="btn-secondary" id="tx-page-prev">&lsaquo; Prev</button>
+                            <button class="btn-secondary" id="tx-page-next">Next &rsaquo;</button>
+                            <button class="btn-secondary" id="tx-page-last">Last &raquo;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="employees-content" class="page hidden">
+                    <div class="filter-bar">
+                        <input type="text" id="employee-search" placeholder="Search by Name or Employee ID...">
+                        <div class="filter-bar-buttons">
+                            <button class="btn-secondary company-admin-only" id="import-employee-btn">[↑ Import Employees]</button>
+                            <button class="btn-primary company-admin-only" id="add-employee-btn">[+] Add New Employee</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="company-col">Company</th>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employees-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="prs-content" class="page hidden">
+                    <div class="filter-bar">
+                        <input type="text" id="pr-search" placeholder="Search by PR ID or Vehicle...">
+                         <button class="btn-primary company-admin-only" id="add-pr-btn">[+] Add New PR</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="company-col">Company</th>
+                                    <th>PR ID</th>
+                                    <th>Vehicle</th>
+                                    <th>Budget (₹)</th>
+                                    <th>Amount Spent (₹)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prs-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="add-employee-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Employee</h2>
+                <button class="modal-close" data-modal="add-employee-modal">&times;</button>
+            </div>
+            <form id="add-employee-form">
+                <div class="input-group">
+                    <label for="new-emp-id">Employee ID</label>
+                    <input type="text" id="new-emp-id" required>
+                </div>
+                <div class="input-group">
+                    <label for="new-emp-name">Name</label>
+                    <input type="text" id="new-emp-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="new-emp-card">Card No</label>
+                    <input type="text" id="new-emp-card" required>
+                </div>
+                <div class="input-group">
+                    <label for="new-emp-aadhaar">Aadhaar (Last 4)</label>
+                    <input type="text" id="new-emp-aadhaar" maxlength="4" required>
+                </div>
+                <div class="input-group">
+                    <label for="new-emp-dob">DOB (DD-MM-YYYY)</label>
+                    <input type="text" id="new-emp-dob" placeholder="DD-MM-YYYY" required>
+                </div>
+                <div class="input-group">
+                    <label for="new-emp-pan">PAN (First 4)</label>
+                    <input type="text" id="new-emp-pan" maxlength="4" required>
+                </div>
+                <button type="submit" class="btn-primary">Save Employee</button>
+                <p id="employee-form-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="add-pr-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Purchase Request (PR)</h2>
+                <button class="modal-close" data-modal="add-pr-modal">&times;</button>
+            </div>
+            <form id="add-pr-form">
+                <div class="input-group">
+                    <label for="new-pr-id">PR ID</label>
+                    <input type="text" id="new-pr-id" required>
+                </div>
+                <div class="input-group">
+                    <label for="new-pr-budget">Budget (₹)</label>
+                    <input type="number" id="new-pr-budget" required>
+                </div>
+                <div class="input-group">
+                    <label for="new-pr-vehicle">Vehicle (Optional)</label>
+                    <input type="text" id="new-pr-vehicle">
+                </div>
+                <button type="submit" class="btn-primary">Save PR</button>
+                <p id="pr-form-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="edit-employee-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Edit Employee</h2>
+                <button class="modal-close" data-modal="edit-employee-modal">&times;</button>
+            </div>
+            <form id="edit-employee-form">
+                <input type="hidden" id="edit-emp-id">
+                <div class="input-group">
+                    <label for="edit-emp-name">Name</label>
+                    <input type="text" id="edit-emp-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="edit-emp-card">Card No</label>
+                    <input type="text" id="edit-emp-card" required>
+                </div>
+                <div class="input-group">
+                    <label for="edit-emp-aadhaar">Aadhaar (Last 4)</label>
+                    <input type="text" id="edit-emp-aadhaar" maxlength="4" required>
+                </div>
+                <div class="input-group">
+                    <label for="edit-emp-dob">DOB (DD-MM-YYYY)</label>
+                    <input type="text" id="edit-emp-dob" placeholder="DD-MM-YYYY" required>
+                </div>
+                <div class="input-group">
+                    <label for="edit-emp-pan">PAN (First 4)</label>
+                    <input type="text" id="edit-emp-pan" maxlength="4" required>
+                </div>
+                <div class="input-group">
+                    <label for="edit-emp-status">Status</label>
+                    <select id="edit-emp-status" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Update Employee</button>
+                <p id="edit-employee-form-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+    
+    <div id="confirm-deactivate-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Deactivate Employee?</h2>
+                <button class="modal-close" data-modal="confirm-deactivate-modal">&times;</button>
+            </div>
+            <p>Are you sure you want to deactivate <strong id="deactivate-emp-name"></strong>? They will no longer be able to request fuel.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" data-modal="confirm-deactivate-modal">Cancel</button>
+                <button class="btn-danger" id="confirm-deactivate-btn">Deactivate</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="import-employee-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Import Employees from CSV</h2>
+                <button class="modal-close" data-modal="import-employee-modal">&times;</button>
+            </div>
+            <form id="import-employee-form">
+                <div class="import-instructions">
+                    <p>Your CSV file must have these 6 columns in this exact order:</p>
+                    <pre>employee_id,name,card_no,aadhaar_last4,dob,pan_first4</pre>
+                    <a href="employee_template.csv" download>Download Template File</a>
+                </div>
+                <div class="input-group">
+                    <label for="import-file">Upload CSV File</label>
+                    <input type="file" id="import-file" accept=".csv" required>
+                </div>
+                <button type="submit" class="btn-primary">Upload and Process</button>
+                <p id="import-form-status" class="status-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js" defer></script>
+</body>
+</html>
